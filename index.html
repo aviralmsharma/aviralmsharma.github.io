@@ -690,7 +690,7 @@
         </main>
 
         <footer>
-            <p class="copyright">Personal Work. No Copyright Infringement Intended. <span style="opacity: 0.5;">v2.6</span></p>
+            <p class="copyright">Personal Work. No Copyright Infringement Intended. <span style="opacity: 0.5;">v2.7</span></p>
         </footer>
     </div>
 
@@ -731,8 +731,16 @@
         // Load file manifest and cache all files
         async function loadManifest() {
             try {
+                console.log('Loading manifest from /files-to-cache.json');
                 const response = await fetch('/files-to-cache.json');
+                console.log('Manifest response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
                 const manifest = await response.json();
+                console.log('Manifest loaded, version:', manifest.version);
                 
                 // Flatten all files into one array
                 const allFiles = [
@@ -742,17 +750,16 @@
                     ...manifest.courses['sap-c03-v2']
                 ];
                 
+                console.log('Total files in manifest:', allFiles.length);
                 return allFiles;
             } catch (error) {
                 console.error('Failed to load manifest:', error);
-                // Fallback to basic list
+                // Fallback - should not be used if manifest loads
+                alert('Failed to load manifest file. Only basic files will be cached. Error: ' + error.message);
                 return [
                     '/',
                     '/index.html',
-                    '/aviralsharma-static/powerball-checker/index.html',
-                    '/aviralsharma-static/learn/agentic/agentcore-and-more/index.html',
-                    '/aviralsharma-static/learn/certs/sap-c03/index.html',
-                    '/aviralsharma-static/learn/certs/sap-c03-v2/index.html'
+                    '/aviralsharma-static/powerball-checker/index.html'
                 ];
             }
         }
