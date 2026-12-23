@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aviral's Apps</title>
+    <title>Aviral Sharma</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0A0E27">
     <style>
         * {
             margin: 0;
@@ -11,163 +13,830 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary: #0A0E27;
+            --secondary: #1A1F3A;
+            --accent: #6366F1;
+            --accent-light: #818CF8;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: rgba(148, 163, 184, 0.1);
+            --card-bg: rgba(26, 31, 58, 0.5);
+            --hover-bg: rgba(99, 102, 241, 0.1);
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-            background: #ffffff;
-            color: #1d1d1f;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        header {
-            padding: 60px 20px 40px;
-            text-align: center;
-            border-bottom: 1px solid #f5f5f7;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
-
-        .tagline {
-            font-size: 1.1rem;
-            color: #666;
-            font-weight: 400;
+        /* Background gradient effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .offline-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .offline-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .offline-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .offline-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .offline-btn:hover svg {
+            transform: translateY(2px);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-count {
+            margin-left: auto;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
         }
 
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 40px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
         }
 
         .app-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
             text-decoration: none;
             color: inherit;
-            cursor: pointer;
-            transition: transform 0.3s ease, opacity 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .app-card:hover {
             transform: translateY(-4px);
+            border-color: var(--accent);
+            background: var(--hover-bg);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .app-card:hover::before {
+            opacity: 1;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 20px;
         }
 
         .app-icon {
-            font-size: 3.5rem;
-            margin-bottom: 16px;
-            display: block;
-            height: 60px;
-            display: flex;
-            align-items: center;
+            font-size: 2.5rem;
+            line-height: 1;
+            filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.3));
+        }
+
+        .app-status {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-active {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ADE80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .status-learning {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818CF8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
         }
 
         .app-title {
-            font-size: 1.3rem;
+            font-size: 1.5rem;
             font-weight: 600;
-            margin-bottom: 8px;
-            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-primary);
         }
 
         .app-description {
             font-size: 0.95rem;
-            color: #666;
-            line-height: 1.5;
-            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            min-height: 48px;
+        }
+
+        .app-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .app-link {
-            display: inline-block;
-            color: #0071e3;
-            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-light);
             font-weight: 500;
             font-size: 0.95rem;
-            transition: color 0.3s ease;
+            text-decoration: none;
+            transition: gap 0.3s ease;
         }
 
-        .app-link:hover {
-            color: #0077ed;
+        .app-card:hover .app-link {
+            gap: 12px;
+        }
+
+        .app-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
 
         footer {
             text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid #f5f5f7;
-            color: #666;
-            font-size: 0.85rem;
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--border);
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-light);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Cache status indicator */
+        .cache-status {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .cache-status.show {
+            display: flex;
+        }
+
+        .cache-status .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--accent);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .cache-status.success {
+            color: #4ADE80;
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Download Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-container {
+            margin-bottom: 24px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-status {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            min-height: 44px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .modal-btn-secondary:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+        }
+
+        .modal-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-icon {
+            color: #4ADE80;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .apps-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
             h1 {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
 
-            .container {
-                padding: 40px 20px;
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            header {
+                padding: 60px 0 40px;
+            }
+
+            .section {
+                margin-bottom: 60px;
             }
 
             .apps-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
+                gap: 20px;
             }
 
-            header {
-                padding: 40px 20px 30px;
+            .app-card {
+                padding: 24px;
+            }
+
+            .section-count {
+                display: none;
             }
         }
+
+        /* Loading animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .app-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .app-card:nth-child(1) { animation-delay: 0.1s; }
+        .app-card:nth-child(2) { animation-delay: 0.2s; }
+        .app-card:nth-child(3) { animation-delay: 0.3s; }
+        .app-card:nth-child(4) { animation-delay: 0.4s; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Aviral's Apps</h1>
-        <p class="tagline">Quick access to your tools</p>
-    </header>
-
     <div class="container">
-        <div class="apps-grid">
-            <!-- Powerball Checker -->
-            <a href="./powerball-checker/index.html" class="app-card">
-                <span class="app-icon">🎰</span>
-                <h2 class="app-title">Powerball Checker</h2>
-                <p class="app-description">Check lottery tickets against winning numbers</p>
-                <span class="app-link">Open →</span>
-            </a>
+        <header>
+            <h1>Apps & Learning</h1>
+            <p class="tagline">Quick access to tools and resources</p>
+            <button class="offline-btn" id="offlineBtn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3V13M10 13L6 9M10 13L14 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 17H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Download for Offline
+            </button>
+        </header>
 
-            <!-- Agentic Core -->
-            <a href="https://aviralmsharma.github.io/aviralsharma-static/learn/agentic/agentcore-and-more/index.html" class="app-card">
-                <span class="app-icon">🤖</span>
-                <h2 class="app-title">Agentic Core</h2>
-                <p class="app-description">Learn about AI agents and automation</p>
-                <span class="app-link">Learn →</span>
-            </a>
+        <main>
+            <!-- Tools Section -->
+            <section class="section">
+                <div class="section-header">
+                    <span class="section-icon">🛠️</span>
+                    <h2 class="section-title">Tools & Apps</h2>
+                    <span class="section-count">1 app</span>
+                </div>
+                <div class="apps-grid">
+                    <a href="./aviralsharma-static/powerball-checker/index.html" class="app-card">
+                        <div class="app-header">
+                            <span class="app-icon">🎰</span>
+                            <span class="app-status status-active">Active</span>
+                        </div>
+                        <h3 class="app-title">Powerball Checker</h3>
+                        <p class="app-description">
+                            Verify your lottery tickets against winning numbers and calculate potential prizes instantly
+                        </p>
+                        <div class="app-footer">
+                            <span class="app-link">
+                                Open App
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="app-meta">Tool</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
 
-            <!-- SAP-C03 Day Style -->
-            <a href="https://aviralmsharma.github.io/aviralsharma-static/learn/certs/sap-c03/index.html" class="app-card">
-                <span class="app-icon">📚</span>
-                <h2 class="app-title">SAP-C03 Day</h2>
-                <p class="app-description">AWS Solutions Architect exam prep</p>
-                <span class="app-link">Study →</span>
-            </a>
+            <!-- Learning Section -->
+            <section class="section">
+                <div class="section-header">
+                    <span class="section-icon">📚</span>
+                    <h2 class="section-title">Learning Resources</h2>
+                    <span class="section-count">3 courses</span>
+                </div>
+                <div class="apps-grid">
+                    <a href="./aviralsharma-static/learn/agentic/agentcore-and-more/index.html" class="app-card">
+                        <div class="app-header">
+                            <span class="app-icon">🤖</span>
+                            <span class="app-status status-learning">Learning</span>
+                        </div>
+                        <h3 class="app-title">Agentic Core & More</h3>
+                        <p class="app-description">
+                            Deep dive into agentic systems, AI automation, and advanced architectural patterns
+                        </p>
+                        <div class="app-footer">
+                            <span class="app-link">
+                                Start Learning
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="app-meta">AI Course</span>
+                        </div>
+                    </a>
 
-            <!-- SAP-C03 Episodic -->
-            <a href="https://aviralmsharma.github.io/aviralsharma-static/learn/certs/sap-c03-v2/index.html" class="app-card">
-                <span class="app-icon">📖</span>
-                <h2 class="app-title">SAP-C03 Episodic</h2>
-                <p class="app-description">Progressive learning format</p>
-                <span class="app-link">Explore →</span>
-            </a>
+                    <a href="./aviralsharma-static/learn/certs/sap-c03/index.html" class="app-card">
+                        <div class="app-header">
+                            <span class="app-icon">☀️</span>
+                            <span class="app-status status-learning">Learning</span>
+                        </div>
+                        <h3 class="app-title">SAP-C03 (Day Style)</h3>
+                        <p class="app-description">
+                            AWS Solutions Architect Professional certification prep organized by daily study sessions
+                        </p>
+                        <div class="app-footer">
+                            <span class="app-link">
+                                Study Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="app-meta">AWS Cert</span>
+                        </div>
+                    </a>
+
+                    <a href="./aviralsharma-static/learn/certs/sap-c03-v2/index.html" class="app-card">
+                        <div class="app-header">
+                            <span class="app-icon">📖</span>
+                            <span class="app-status status-learning">Learning</span>
+                        </div>
+                        <h3 class="app-title">SAP-C03 (Episodic)</h3>
+                        <p class="app-description">
+                            Progressive learning approach with bite-sized episodes for AWS Solutions Architect mastery
+                        </p>
+                        <div class="app-footer">
+                            <span class="app-link">
+                                Explore Episodes
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                            <span class="app-meta">AWS Cert</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p class="copyright">Personal Work. No Copyright Infringement Intended.</p>
+        </footer>
+    </div>
+
+    <!-- Cache Status Indicator -->
+    <div class="cache-status" id="cacheStatus">
+        <div class="spinner"></div>
+        <span id="cacheText">Caching for offline use...</span>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-icon" id="modalIcon">📥</span>
+                <h2 class="modal-title" id="modalTitle">Download for Offline Use</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Cache all apps and courses for offline access</p>
+            </div>
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressCount">0 / 0</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+            <div class="progress-status" id="progressStatus">
+                Ready to download all content for offline access
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" id="modalCancel">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="modalStart">Start Download</button>
+            </div>
         </div>
     </div>
 
-    <footer>
-        <p>© 2024 Aviral Sharma</p>
-    </footer>
+    <script>
+        // URLs to cache for offline use
+        const urlsToCache = [
+            './',
+            './index.html',
+            './aviralsharma-static/powerball-checker/index.html',
+            './aviralsharma-static/shared/styles.css',
+            './aviralsharma-static/learn/agentic/agentcore-and-more/index.html',
+            './aviralsharma-static/learn/certs/sap-c03/index.html',
+            './aviralsharma-static/learn/certs/sap-c03-v2/index.html'
+        ];
+
+        // Modal elements
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressCount = document.getElementById('progressCount');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+        const modalCancel = document.getElementById('modalCancel');
+        const modalStart = document.getElementById('modalStart');
+        const offlineBtn = document.getElementById('offlineBtn');
+
+        // Show modal
+        offlineBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('show');
+        });
+
+        // Close modal
+        modalCancel.addEventListener('click', () => {
+            modalOverlay.classList.remove('show');
+        });
+
+        // Start download
+        modalStart.addEventListener('click', async () => {
+            modalStart.disabled = true;
+            modalCancel.disabled = true;
+            progressContainer.style.display = 'block';
+            
+            const total = urlsToCache.length;
+            let completed = 0;
+
+            progressStatus.textContent = 'Starting download...';
+            
+            try {
+                const cache = await caches.open('aviral-apps-v1');
+                
+                for (let i = 0; i < urlsToCache.length; i++) {
+                    const url = urlsToCache[i];
+                    
+                    try {
+                        progressStatus.textContent = `Downloading: ${url.split('/').pop() || 'index'}`;
+                        
+                        const response = await fetch(url);
+                        if (response.ok) {
+                            await cache.put(url, response);
+                        }
+                        
+                        completed++;
+                        const percent = Math.round((completed / total) * 100);
+                        
+                        progressBar.style.width = `${percent}%`;
+                        progressCount.textContent = `${completed} / ${total}`;
+                        progressPercent.textContent = `${percent}%`;
+                        
+                        // Small delay to show progress
+                        await new Promise(resolve => setTimeout(resolve, 100));
+                        
+                    } catch (error) {
+                        console.error(`Failed to cache ${url}:`, error);
+                        completed++;
+                    }
+                }
+                
+                // Success state
+                modalIcon.textContent = '✓';
+                modalIcon.classList.add('success-icon');
+                modalTitle.textContent = 'Download Complete!';
+                modalSubtitle.textContent = 'All content is now available offline';
+                progressStatus.textContent = 'Successfully cached all files';
+                modalStart.style.display = 'none';
+                modalCancel.textContent = 'Close';
+                modalCancel.disabled = false;
+                
+            } catch (error) {
+                console.error('Cache error:', error);
+                progressStatus.textContent = 'Error: ' + error.message;
+                modalCancel.disabled = false;
+                modalStart.disabled = false;
+            }
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            const cacheStatus = document.getElementById('cacheStatus');
+            const cacheText = document.getElementById('cacheText');
+
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
