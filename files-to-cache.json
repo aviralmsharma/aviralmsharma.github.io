@@ -1,0 +1,44 @@
+{
+  "version": "2.5",
+  "critical": [
+    "/",
+    "/index.html",
+    "/manifest.json",
+    "/sw.js",
+    "/aviralsharma-static/powerball-checker/index.html"
+  ],
+  "courses": {
+    "agentic": [
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/index.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/anims.js",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day1.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day2.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day3.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day4.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day5.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day6.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day7.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day8.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day9.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day10.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day11.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day12.html",
+      "/aviralsharma-static/learn/agentic/agentcore-and-more/day13.html"
+    ],
+    "sap-c03": [
+      "/aviralsharma-static/learn/certs/sap-c03/index.html",
+      "/aviralsharma-static/learn/certs/sap-c03/day-1.html",
+      "/aviralsharma-static/learn/certs/sap-c03/day-2.html",
+      "/aviralsharma-static/learn/certs/sap-c03/day-3.html",
+      "/aviralsharma-static/learn/certs/sap-c03/day-4.html",
+      "/aviralsharma-static/learn/certs/sap-c03/day-5.html",
+      "/aviralsharma-static/learn/certs/sap-c03/mock.html",
+      "/aviralsharma-static/learn/certs/sap-c03/revision.html"
+    ],
+    "sap-c03-v2": [
+      "/aviralsharma-static/learn/certs/sap-c03-v2/index.html",
+      "/aviralsharma-static/learn/certs/sap-c03-v2/mock.html",
+      "/aviralsharma-static/learn/certs/sap-c03-v2/revision.html"
+    ]
+  }
+}

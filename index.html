@@ -690,7 +690,7 @@
         </main>
 
         <footer>
-            <p class="copyright">Personal Work. No Copyright Infringement Intended.</p>
+            <p class="copyright">Personal Work. No Copyright Infringement Intended. <span style="opacity: 0.5;">v2.5</span></p>
         </footer>
     </div>
 
@@ -728,16 +728,34 @@
     </div>
 
     <script>
-        // URLs to cache for offline use
-        const urlsToCache = [
-            './',
-            './index.html',
-            './aviralsharma-static/powerball-checker/index.html',
-            './aviralsharma-static/shared/styles.css',
-            './aviralsharma-static/learn/agentic/agentcore-and-more/index.html',
-            './aviralsharma-static/learn/certs/sap-c03/index.html',
-            './aviralsharma-static/learn/certs/sap-c03-v2/index.html'
-        ];
+        // Load file manifest and cache all files
+        async function loadManifest() {
+            try {
+                const response = await fetch('/files-to-cache.json');
+                const manifest = await response.json();
+                
+                // Flatten all files into one array
+                const allFiles = [
+                    ...manifest.critical,
+                    ...manifest.courses.agentic,
+                    ...manifest.courses['sap-c03'],
+                    ...manifest.courses['sap-c03-v2']
+                ];
+                
+                return allFiles;
+            } catch (error) {
+                console.error('Failed to load manifest:', error);
+                // Fallback to basic list
+                return [
+                    '/',
+                    '/index.html',
+                    '/aviralsharma-static/powerball-checker/index.html',
+                    '/aviralsharma-static/learn/agentic/agentcore-and-more/index.html',
+                    '/aviralsharma-static/learn/certs/sap-c03/index.html',
+                    '/aviralsharma-static/learn/certs/sap-c03-v2/index.html'
+                ];
+            }
+        }
 
         // Modal elements
         const modalOverlay = document.getElementById('modalOverlay');
@@ -761,6 +779,18 @@
         // Close modal
         modalCancel.addEventListener('click', () => {
             modalOverlay.classList.remove('show');
+            // Reset modal state
+            progressContainer.style.display = 'none';
+            modalIcon.textContent = '📥';
+            modalIcon.classList.remove('success-icon');
+            modalTitle.textContent = 'Download for Offline Use';
+            modalSubtitle.textContent = 'Cache all apps and courses for offline access';
+            progressStatus.textContent = 'Ready to download all content for offline access';
+            modalStart.style.display = 'block';
+            modalStart.disabled = false;
+            modalCancel.disabled = false;
+            modalCancel.textContent = 'Cancel';
+            progressBar.style.width = '0%';
         });
 
         // Start download
@@ -769,23 +799,35 @@
             modalCancel.disabled = true;
             progressContainer.style.display = 'block';
             
+            progressStatus.textContent = 'Loading file list...';
+            
+            const urlsToCache = await loadManifest();
             const total = urlsToCache.length;
             let completed = 0;
+            let failed = 0;
 
-            progressStatus.textContent = 'Starting download...';
+            progressStatus.textContent = `Found ${total} files to cache...`;
+            await new Promise(resolve => setTimeout(resolve, 500));
             
             try {
-                const cache = await caches.open('aviral-apps-v1');
+                const cache = await caches.open('aviral-apps-v2');
                 
                 for (let i = 0; i < urlsToCache.length; i++) {
                     const url = urlsToCache[i];
                     
                     try {
-                        progressStatus.textContent = `Downloading: ${url.split('/').pop() || 'index'}`;
+                        const fileName = url.split('/').pop() || 'index';
+                        progressStatus.textContent = `Downloading: ${fileName}`;
                         
-                        const response = await fetch(url);
+                        const response = await fetch(url, { 
+                            mode: 'same-origin',
+                            credentials: 'same-origin'
+                        });
+                        
                         if (response.ok) {
                             await cache.put(url, response);
+                        } else {
+                            failed++;
                         }
                         
                         completed++;
@@ -796,11 +838,12 @@
                         progressPercent.textContent = `${percent}%`;
                         
                         // Small delay to show progress
-                        await new Promise(resolve => setTimeout(resolve, 100));
+                        await new Promise(resolve => setTimeout(resolve, 50));
                         
                     } catch (error) {
                         console.error(`Failed to cache ${url}:`, error);
                         completed++;
+                        failed++;
                     }
                 }
                 
@@ -808,8 +851,8 @@
                 modalIcon.textContent = '✓';
                 modalIcon.classList.add('success-icon');
                 modalTitle.textContent = 'Download Complete!';
-                modalSubtitle.textContent = 'All content is now available offline';
-                progressStatus.textContent = 'Successfully cached all files';
+                modalSubtitle.textContent = 'Main content is now available offline';
+                progressStatus.textContent = `Successfully cached ${completed - failed} files${failed > 0 ? ` (${failed} failed)` : ''}. Additional files will cache as you browse.`;
                 modalStart.style.display = 'none';
                 modalCancel.textContent = 'Close';
                 modalCancel.disabled = false;
@@ -828,9 +871,15 @@
             const cacheText = document.getElementById('cacheText');
 
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
+                navigator.serviceWorker.register('/sw.js', { scope: '/' })
                     .then((registration) => {
                         console.log('Service Worker registered successfully:', registration.scope);
+                        
+                        // Wait for the service worker to be ready
+                        return navigator.serviceWorker.ready;
+                    })
+                    .then(() => {
+                        console.log('Service Worker is ready and controlling the page');
                     })
                     .catch((error) => {
                         console.log('Service Worker registration failed:', error);
